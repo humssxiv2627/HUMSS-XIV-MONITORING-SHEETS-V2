@@ -1,0 +1,584 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HUMSS XIV Monitoring Sheet</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:#f1f4f9;color:#202b3c}
+header{background:#142b4a;color:white;padding:18px;text-align:center}
+header h1{font-size:22px}
+header p{margin-top:5px;color:#cbd5e1;font-size:13px}
+.cover{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:25px;background:linear-gradient(145deg,#10233e,#24527a);color:white}
+.logo{width:145px;height:145px;object-fit:contain;border-radius:50%;background:white;padding:8px;margin-bottom:25px}
+.cover h1{font-size:30px;margin-bottom:10px}
+.cover p{color:#dce8f5;margin-bottom:25px}
+button{border:none;border-radius:8px;padding:12px 18px;font-size:14px;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.6;cursor:not-allowed}
+.start-btn{background:#e9b949;color:#142b4a}
+.main{display:none;max-width:1200px;margin:auto;padding:20px}
+.section-title{margin:20px 0 15px;color:#142b4a}
+.card{background:white;padding:20px;border-radius:12px;margin-bottom:20px;box-shadow:0 3px 12px rgba(0,0,0,.06)}
+label{display:block;font-weight:bold;font-size:14px;margin:15px 0 7px}
+input,select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:7px;font-size:15px;background:white}
+.save-btn{width:100%;margin-top:20px;background:#142b4a;color:white}
+.back-btn{background:#e2e8f0;color:#142b4a}
+.status{text-align:center;padding:10px;font-size:13px;color:#64748b}
+.count{background:#e8eef6;padding:15px;border-radius:8px;margin-bottom:15px;font-weight:bold}
+.table-wrap{overflow-x:auto;width:100%}
+table{border-collapse:collapse;width:100%;min-width:1250px;font-size:13px}
+th,td{border:1px solid #dce3ec;padding:10px;text-align:center}
+th{background:#142b4a;color:white;white-space:nowrap}
+tr:nth-child(even){background:#f5f7fa}
+.login-btn{background:#142b4a;color:white}
+.logout-btn{background:#64748b;color:white}
+.admin-status{background:#e8eef6;padding:12px;border-radius:8px;margin-bottom:12px;font-size:13px}
+.hint{color:#64748b;font-size:12px;margin-top:7px}
+footer{text-align:center;color:#64748b;font-size:12px;padding:25px;line-height:1.8;border-top:1px solid #dce3ec;margin-top:20px}
+footer strong{color:#142b4a;font-size:13px}
+.find-box{background:#f5f7fa;border:1px solid #dce3ec;padding:15px;border-radius:9px;margin-bottom:15px}
+.find-box h3{color:#142b4a;font-size:16px;margin-bottom:10px}
+.find-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.find-btn{background:#142b4a;color:white;flex:1}
+.clear-btn{background:#e2e8f0;color:#142b4a;flex:1}
+#searchInfo{font-size:12px;color:#64748b;margin-top:10px}
+.pending-badge{display:inline-block;background:#fff0c2;color:#805d00;padding:6px 10px;border-radius:20px;font-size:11px;font-weight:bold}
+.approved-badge{display:inline-block;background:#d8f5e4;color:#146c43;padding:6px 10px;border-radius:20px;font-size:11px;font-weight:bold}
+.approve-btn{background:#198754;color:white;padding:9px 12px;margin-bottom:5px}
+.delete-btn{background:#dc2626;color:white;padding:9px 12px}
+.stars{color:#d49b00;font-size:17px;white-space:nowrap}
+.points{font-weight:bold;color:#142b4a}
+.no-stars{color:#94a3b8;font-size:12px}
+#receiptPrint{display:none}
+@media(max-width:600px){.cover h1{font-size:25px}.main{padding:12px}.card{padding:15px}}
+@media print{
+body *{visibility:hidden!important}
+#receiptPrint,#receiptPrint *{visibility:visible!important}
+#receiptPrint{display:block!important;position:absolute;left:0;top:0;width:100%;padding:30px;background:white;color:black}
+#receiptPrint h1{text-align:center;font-size:22px;margin-bottom:5px}
+#receiptPrint .receipt-subtitle{text-align:center;font-size:12px;margin-bottom:20px}
+#receiptPrint hr{border:none;border-top:1px dashed #555;margin:15px 0}
+#receiptPrint p{margin:10px 0;font-size:14px}
+#receiptPrint .receipt-footer{text-align:center;margin-top:30px;font-size:11px}
+}
+</style>
+</head>
+<body>
+
+<section class="cover" id="cover">
+<img src="logo.png" class="logo" alt="HUMSS XIV Logo" onerror="this.style.display='none'">
+<h1>HUMSS XIV</h1>
+<h2>MONITORING SHEET</h2>
+<p>Official Classroom Cleaning and Monitoring Records</p>
+<button class="start-btn" onclick="openMonitoring()">GET STARTED</button>
+<p style="margin-top:35px;font-size:12px">© 2026 HUMSS XIV</p>
+</section>
+
+<main class="main" id="main">
+<header style="margin:-20px -20px 20px">
+<h1>HUMSS XIV</h1>
+<p>MONITORING SHEET</p>
+</header>
+
+<button class="back-btn" onclick="goHome()">← Back to Cover</button>
+
+<h2 class="section-title">Monitoring Form</h2>
+<div class="card">
+<form id="monitoringForm">
+
+<label for="cleaners">CLEANERS</label>
+<select id="cleaners" required>
+<option value="">Select Day</option>
+<option>Monday</option><option>Tuesday</option>
+<option>Wednesday</option><option>Thursday</option><option>Friday</option>
+</select>
+
+<label for="date">DATE</label>
+<input type="date" id="date" required>
+
+<label for="rags">NO. OF RAGS</label>
+<input type="number" id="rags" min="0" step="1" required>
+
+<label for="floorwax">NO. OF FLOORWAX</label>
+<input type="number" id="floorwax" min="0" step="1" required>
+
+<label for="sacks">NO. OF SACKS</label>
+<input type="number" id="sacks" min="0" step="1" required>
+
+<label for="group">GROUP WHO COLLABORATE</label>
+<select id="group" required>
+<option value="">Select Day</option>
+<option>Monday</option><option>Tuesday</option>
+<option>Wednesday</option><option>Thursday</option><option>Friday</option>
+<option>None</option>
+</select>
+
+<label for="destination">WHERE WAS THE PHOTO SENT?</label>
+<select id="destination" required>
+<option value="">Select Destination</option>
+<option>PHOTO SENT IN CLEANERS GC</option>
+<option>SENT IN MAIN GC (HUMSS XIV)</option>
+<option>DIRECT SENT TO MA'AM GERALDYN</option>
+</select>
+
+<p class="hint">Select where the photo documentation was submitted.</p>
+<button type="submit" class="save-btn" id="saveBtn">SAVE MONITORING RECORD</button>
+</form>
+<div class="status" id="formStatus">Connecting to Firebase...</div>
+</div>
+
+<h2 class="section-title">Administrator Access</h2>
+<div class="card">
+<div class="admin-status" id="adminStatus">You are viewing as a regular user.</div>
+<form id="loginForm">
+<label for="adminEmail">ADMIN EMAIL</label>
+<input type="email" id="adminEmail" value="jemzzclavz@gmail.com" required>
+<label for="adminPassword">ADMIN PASSWORD</label>
+<input type="password" id="adminPassword" placeholder="Enter admin password" required>
+<button type="submit" class="login-btn" id="loginBtn" style="width:100%;margin-top:15px">ADMIN LOGIN</button>
+</form>
+<button id="logoutBtn" class="logout-btn" style="display:none;margin-top:12px;width:100%">LOG OUT ADMIN</button>
+<div class="status" id="loginStatus"></div>
+</div>
+
+<h2 class="section-title">Monitoring Records</h2>
+<div class="count" id="totalRecords">Total Records: 0</div>
+
+<div class="card">
+<div class="find-box">
+<h3>FIND RECORD BY DATE</h3>
+<label for="searchDate">SELECT DATE</label>
+<input type="date" id="searchDate">
+<div class="find-actions">
+<button type="button" class="find-btn" id="findBtn">FIND RECORD</button>
+<button type="button" class="clear-btn" id="clearBtn">CLEAR SEARCH</button>
+</div>
+<p id="searchInfo">Showing all monitoring records.</p>
+</div>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Cleaners</th>
+<th>Date</th>
+<th>No. Rags</th>
+<th>No. Floorwax</th>
+<th>No. Sacks</th>
+<th>Group Who Collaborate</th>
+<th>Destination</th>
+<th>Status</th>
+<th>Stars / Points</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody id="recordsTable">
+<tr><td colspan="10">Loading records...</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<footer>
+<strong>HUMSS XIV MONITORING SYSTEM</strong>
+<p>THIS WEBSITE IS ONLY FOR HUMSS XIV S.Y. 2026–2027</p>
+<p>© DECEMBER 2026 HUMSS XIV. ALL RIGHTS RESERVED.</p>
+</footer>
+</main>
+
+<div id="receiptPrint"></div>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import {
+getFirestore,collection,doc,setDoc,updateDoc,deleteDoc,onSnapshot,Timestamp
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+import {
+getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+const firebaseConfig={
+apiKey:"AIzaSyB27Wuo-4a-pErsDohk3X-QS1ls88eqmxA",
+authDomain:"humss-xiv-monitoring-sheets.firebaseapp.com",
+projectId:"humss-xiv-monitoring-sheets",
+storageBucket:"humss-xiv-monitoring-sheets.firebasestorage.app",
+messagingSenderId:"729057156698",
+appId:"1:729057156698:web:306136833723ea49bd0263",
+measurementId:"G-2PF01356NW"
+};
+
+const ADMIN_UID="2k9Zto8NZeQUWkDE9VeVfpNsw5F3";
+const app=initializeApp(firebaseConfig);
+const db=getFirestore(app);
+const auth=getAuth(app);
+const monitoringCollection=collection(db,"monitoring");
+
+let isAdmin=false;
+let lastRecords=[];
+let activeSearchDate="";
+
+const form=document.getElementById("monitoringForm");
+const saveBtn=document.getElementById("saveBtn");
+const formStatus=document.getElementById("formStatus");
+const recordsTable=document.getElementById("recordsTable");
+const totalRecords=document.getElementById("totalRecords");
+
+window.openMonitoring=()=>{
+document.getElementById("cover").style.display="none";
+document.getElementById("main").style.display="block";
+};
+
+window.goHome=()=>{
+document.getElementById("main").style.display="none";
+document.getElementById("cover").style.display="flex";
+};
+
+function setToday(){
+const now=new Date();
+const localDate=new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().slice(0,10);
+document.getElementById("date").value=localDate;
+}
+setToday();
+
+function escapeHTML(value){
+return String(value??"").replace(/[&<>"']/g,char=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+})[char]);
+}
+
+function getRecordDate(record){
+if(record.date?.toDate){
+const date=record.date.toDate();
+const localDate=new Date(date.getTime()-date.getTimezoneOffset()*60000);
+return localDate.toISOString().slice(0,10);
+}
+if(typeof record.date==="string")return record.date.slice(0,10);
+return "";
+}
+
+function getRecordStatus(record){
+return record.status==="approved"?"approved":"pending";
+}
+
+function calculatePoints(record){
+let points=0;
+if(Number(record.no_floorwax||0)>=1)points++;
+if(Number(record.no_rags||0)>=1)points++;
+if(Number(record.no_sacks||0)>=1)points++;
+return points;
+}
+
+function getVisibleRecords(){
+if(!activeSearchDate)return lastRecords;
+return lastRecords.filter(record=>getRecordDate(record)===activeSearchDate);
+}
+
+// ADMIN LOGIN
+const loginForm=document.getElementById("loginForm");
+const loginStatus=document.getElementById("loginStatus");
+const adminStatus=document.getElementById("adminStatus");
+const loginBtn=document.getElementById("loginBtn");
+const logoutBtn=document.getElementById("logoutBtn");
+
+loginForm.addEventListener("submit",async e=>{
+e.preventDefault();
+const email=document.getElementById("adminEmail").value.trim();
+const password=document.getElementById("adminPassword").value;
+loginBtn.disabled=true;
+loginStatus.textContent="Checking administrator account...";
+try{
+const result=await signInWithEmailAndPassword(auth,email,password);
+if(result.user.uid!==ADMIN_UID){
+await signOut(auth);
+loginStatus.textContent="This account is not authorized.";
+}else{
+loginStatus.textContent="Administrator login successful!";
+}
+}catch(error){
+console.error(error);
+loginStatus.textContent="Login failed. Check your email and password.";
+}finally{
+loginBtn.disabled=false;
+document.getElementById("adminPassword").value="";
+}
+});
+
+logoutBtn.addEventListener("click",async()=>{
+try{
+await signOut(auth);
+loginStatus.textContent="Admin logged out.";
+}catch(error){
+loginStatus.textContent="Unable to log out.";
+}
+});
+
+onAuthStateChanged(auth,user=>{
+isAdmin=!!user&&user.uid===ADMIN_UID;
+if(user&&!isAdmin)signOut(auth);
+adminStatus.textContent=isAdmin?"Administrator logged in: "+user.email:"You are viewing as a regular user.";
+loginForm.style.display=isAdmin?"none":"block";
+logoutBtn.style.display=isAdmin?"block":"none";
+renderRecords(getVisibleRecords());
+});
+
+// SUBMIT RECORD
+form.addEventListener("submit",async e=>{
+e.preventDefault();
+
+const cleaners=document.getElementById("cleaners").value;
+const date=document.getElementById("date").value;
+const rags=Number(document.getElementById("rags").value);
+const floorwax=Number(document.getElementById("floorwax").value);
+const sacks=Number(document.getElementById("sacks").value);
+const group=document.getElementById("group").value;
+const destination=document.getElementById("destination").value;
+
+if(!date){
+formStatus.textContent="Please select a date.";
+return;
+}
+if(![rags,floorwax,sacks].every(n=>Number.isSafeInteger(n)&&n>=0)){
+formStatus.textContent="Enter valid whole numbers.";
+return;
+}
+
+saveBtn.disabled=true;
+saveBtn.textContent="SAVING RECORD...";
+formStatus.textContent="Saving monitoring record to Firebase...";
+
+const recordRef=doc(monitoringCollection);
+const record={
+cleaners,
+date:Timestamp.fromDate(new Date(date+"T12:00:00")),
+no_rags:rags,
+no_floorwax:floorwax,
+no_sacks:sacks,
+group_who_collaborate:group,
+destination,
+status:"pending",
+points:0,
+createdAt:Timestamp.now()
+};
+
+try{
+await setDoc(recordRef,record);
+formStatus.textContent="Record successfully submitted! Status: PENDING.";
+printReceipt({...record,id:recordRef.id,dateText:date});
+form.reset();
+setToday();
+}catch(error){
+console.error("Save error:",error);
+formStatus.textContent="Unable to save record. Check your Firebase Firestore Rules.";
+alert("Submission failed: "+error.message);
+}finally{
+saveBtn.disabled=false;
+saveBtn.textContent="SAVE MONITORING RECORD";
+}
+});
+
+// PRINT RECEIPT
+function printReceipt(record){
+const receipt=document.getElementById("receiptPrint");
+receipt.innerHTML=`
+<h1>HUMSS XIV</h1>
+<p class="receipt-subtitle">MONITORING SHEET - SUBMISSION RECEIPT</p>
+<hr>
+<p><b>Record ID:</b> ${escapeHTML(record.id)}</p>
+<p><b>Date:</b> ${escapeHTML(record.dateText)}</p>
+<p><b>Cleaners:</b> ${escapeHTML(record.cleaners)}</p>
+<hr>
+<p><b>No. of Rags:</b> ${record.no_rags}</p>
+<p><b>No. of Floorwax:</b> ${record.no_floorwax}</p>
+<p><b>No. of Sacks:</b> ${record.no_sacks}</p>
+<hr>
+<p><b>Group Who Collaborate:</b> ${escapeHTML(record.group_who_collaborate)}</p>
+<p><b>Photo Destination:</b> ${escapeHTML(record.destination)}</p>
+<hr>
+<p><b>Submission Status:</b> PENDING</p>
+<p><b>Stars / Points:</b> Not yet available. Waiting for admin approval.</p>
+<hr>
+<div class="receipt-footer">
+<p>Thank you for submitting your monitoring record.</p>
+<p>HUMSS XIV S.Y. 2026–2027</p>
+<p>© DECEMBER 2026 HUMSS XIV</p>
+<p>THIS WEBSITE IS ONLY FOR HUMSS XIV.</p>
+</div>`;
+setTimeout(()=>window.print(),300);
+}
+
+// FIND BY DATE
+document.getElementById("findBtn").addEventListener("click",()=>{
+const selectedDate=document.getElementById("searchDate").value;
+if(!selectedDate){
+alert("Please select a date first.");
+return;
+}
+activeSearchDate=selectedDate;
+const filtered=getVisibleRecords();
+document.getElementById("searchInfo").textContent=
+"Search results for "+selectedDate+": "+filtered.length+" record(s) found.";
+renderRecords(filtered);
+});
+
+document.getElementById("clearBtn").addEventListener("click",()=>{
+activeSearchDate="";
+document.getElementById("searchDate").value="";
+document.getElementById("searchInfo").textContent="Showing all monitoring records.";
+renderRecords(lastRecords);
+});
+
+// ADMIN APPROVAL
+async function approveRecord(record){
+if(!auth.currentUser||auth.currentUser.uid!==ADMIN_UID){
+alert("Administrator access required.");
+return;
+}
+if(getRecordStatus(record)==="approved"){
+alert("This record is already approved.");
+return;
+}
+const points=calculatePoints(record);
+const confirmed=confirm(
+"Approve this monitoring record?\n\n"+
+"Floorwax: "+(Number(record.no_floorwax||0)>=1?"1 star":"0 stars")+"\n"+
+"Rags: "+(Number(record.no_rags||0)>=1?"1 star":"0 stars")+"\n"+
+"Sacks: "+(Number(record.no_sacks||0)>=1?"1 star":"0 stars")+"\n\n"+
+"TOTAL: "+points+" STAR(S)"
+);
+if(!confirmed)return;
+try{
+await updateDoc(doc(db,"monitoring",record.id),{
+status:"approved",
+points,
+approvedAt:Timestamp.now()
+});
+alert("Record approved! Total stars awarded: "+points);
+}catch(error){
+console.error("Approval error:",error);
+alert("Unable to approve record: "+error.message);
+}
+}
+
+// DELETE RECORD
+async function deleteRecord(record){
+if(!auth.currentUser||auth.currentUser.uid!==ADMIN_UID){
+alert("Administrator access required.");
+return;
+}
+if(!confirm("Are you sure you want to delete this monitoring record?"))return;
+try{
+await deleteDoc(doc(db,"monitoring",record.id));
+alert("Monitoring record deleted successfully.");
+}catch(error){
+console.error("Delete error:",error);
+alert("Unable to delete. Check your admin access and Firebase Rules.");
+}
+}
+
+// DISPLAY RECORDS AS A TABLE
+function renderRecords(records){
+recordsTable.innerHTML="";
+totalRecords.textContent=activeSearchDate?"Records Found: "+records.length:"Total Records: "+records.length;
+
+if(!records.length){
+recordsTable.innerHTML='<tr><td colspan="10">No monitoring records found.</td></tr>';
+return;
+}
+
+records.forEach(record=>{
+const row=document.createElement("tr");
+const dateText=record.date?.toDate
+?record.date.toDate().toLocaleDateString()
+:typeof record.date==="string"?record.date:"—";
+
+const values=[
+record.cleaners||"—",
+dateText,
+record.no_rags??0,
+record.no_floorwax??0,
+record.no_sacks??0,
+record.group_who_collaborate||"—",
+record.destination||"—"
+];
+
+values.forEach(value=>{
+const cell=document.createElement("td");
+cell.textContent=String(value);
+row.appendChild(cell);
+});
+
+// STATUS
+const statusCell=document.createElement("td");
+const status=getRecordStatus(record);
+const badge=document.createElement("span");
+badge.className=status==="approved"?"approved-badge":"pending-badge";
+badge.textContent=status.toUpperCase();
+statusCell.appendChild(badge);
+row.appendChild(statusCell);
+
+// STARS / POINTS
+const pointsCell=document.createElement("td");
+if(status==="approved"){
+const points=Math.max(0,Math.min(3,Number(record.points??calculatePoints(record))));
+const stars=document.createElement("div");
+stars.className="stars";
+stars.textContent=points>0?"⭐".repeat(points):"0";
+const pointsText=document.createElement("div");
+pointsText.className="points";
+pointsText.textContent=points+" Point(s)";
+pointsCell.appendChild(stars);
+pointsCell.appendChild(pointsText);
+}else{
+pointsCell.innerHTML='<span class="no-stars">Waiting for approval</span>';
+}
+row.appendChild(pointsCell);
+
+// ACTION
+const actionCell=document.createElement("td");
+if(isAdmin){
+if(status==="pending"){
+const approveButton=document.createElement("button");
+approveButton.className="approve-btn";
+approveButton.textContent="APPROVE";
+approveButton.addEventListener("click",()=>approveRecord(record));
+actionCell.appendChild(approveButton);
+actionCell.appendChild(document.createElement("br"));
+}
+const deleteButton=document.createElement("button");
+deleteButton.className="delete-btn";
+deleteButton.textContent="DELETE RECORD";
+deleteButton.addEventListener("click",()=>deleteRecord(record));
+actionCell.appendChild(deleteButton);
+}else{
+actionCell.textContent="Admin only";
+}
+row.appendChild(actionCell);
+recordsTable.appendChild(row);
+});
+}
+
+// REAL-TIME FIRESTORE LISTENER
+onSnapshot(monitoringCollection,snapshot=>{
+lastRecords=snapshot.docs.map(d=>({id:d.id,...d.data()}));
+lastRecords.sort((a,b)=>{
+const dateA=a.date?.toMillis?.()||0;
+const dateB=b.date?.toMillis?.()||0;
+return dateB-dateA;
+});
+renderRecords(getVisibleRecords());
+if(activeSearchDate){
+document.getElementById("searchInfo").textContent=
+"Search results for "+activeSearchDate+": "+getVisibleRecords().length+" record(s) found.";
+}
+formStatus.textContent="Firebase connected. Records are synchronized.";
+},error=>{
+console.error("Firestore error:",error);
+recordsTable.innerHTML='<tr><td colspan="10">Unable to load records. Check Firestore Rules.</td></tr>';
+formStatus.textContent="Database connection error.";
+});
+</script>
+</body>
+</html>
+
